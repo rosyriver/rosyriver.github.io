@@ -61,6 +61,17 @@
   .stream_search_meta .search_count { margin-top: 0; }
   .stream_discovery_actions { display: flex; align-items: center; gap: 8px; }
   .stream_discovery_action { font-size: 12px; }
+  .stream_filters { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 12px; }
+  .stream_filter { appearance: none; padding: 4px 9px; min-height: 32px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted, #59606a); font: inherit; font-size: 12px; cursor: pointer; }
+  .stream_filter:hover { color: var(--text, #27303b); border-color: var(--line, rgba(39,48,59,.18)); }
+  .stream_filter[aria-pressed="true"] { color: var(--text, #27303b); border-color: var(--line, rgba(39,48,59,.18)); background: var(--card, #fffef9); font-weight: 800; }
+  .stream_filter:focus-visible { outline: 2px solid var(--blue, #8298bb); outline-offset: 2px; }
+  .stream_filter_more { display: block; margin: 16px auto 0; }
+  .stream_filter_more[hidden] { display: none; }
+  @media (max-width: 560px) {
+    .stream_filters { gap: 4px; }
+    .stream_filter { min-height: 36px; padding-inline: 5px; }
+  }
   .stream_time_rail { position: fixed; z-index: 30; top: 92px; left: calc(50% + 356px); width: 108px; max-height: calc(100vh - 118px); overflow: auto; padding: 2px 0 4px 15px; border-left: 1px solid var(--line, rgba(39,48,59,0.18)); color: var(--text, #27303b); scrollbar-width: none; }
   .stream_time_rail::-webkit-scrollbar { display: none; }
   .stream_time_title { margin-bottom: 9px; color: var(--muted, #737b84); font-size: 10px; font-weight: 800; letter-spacing: 0.12em; }
@@ -187,11 +198,21 @@
     <span class="search_icon">&#128269;</span>
     <input class="search_input" data-stream-search-input type="search" placeholder="搜正文、标题、标签..." autocomplete="off">
     <div class="stream_search_meta">
-      <div class="search_count"><span data-stream-search-count>138 条</span></div>
+      <div class="search_count" role="status"><span data-stream-search-count>138 条</span></div>
       <div class="stream_discovery_actions">
         <button class="btn btn_small stream_discovery_action" type="button" id="streamRandomButton">随机一条</button>
         <button class="btn btn_small stream_discovery_action" type="button" id="streamTodayButton">那年今日 <span class="stream_today_count" id="streamTodayCount"></span></button>
       </div>
+    </div>
+    <div class="stream_filters" id="streamFilters" role="group" aria-label="筛选瞬间类型">
+      <button type="button" class="stream_filter" data-stream-filter="" aria-pressed="true" aria-controls="listContainer">全部</button>
+      <button type="button" class="stream_filter" data-stream-filter="media" aria-pressed="false" aria-controls="listContainer">媒体</button>
+      <button type="button" class="stream_filter" data-stream-filter="image" aria-pressed="false" aria-controls="listContainer">图片</button>
+      <button type="button" class="stream_filter" data-stream-filter="video" aria-pressed="false" aria-controls="listContainer">视频</button>
+      <button type="button" class="stream_filter" data-stream-filter="audio" aria-pressed="false" aria-controls="listContainer">音频</button>
+      <button type="button" class="stream_filter" data-stream-filter="link" aria-pressed="false" aria-controls="listContainer">链接</button>
+      <button type="button" class="stream_filter" data-stream-filter="thought" aria-pressed="false" aria-controls="listContainer">思考</button>
+      <button type="button" class="stream_filter" data-stream-filter="quote" aria-pressed="false" aria-controls="listContainer">摘录</button>
     </div>
   </div>
   <aside class="stream_time_rail" id="streamTimeRail" aria-label="年份导航" hidden>
@@ -205,6 +226,7 @@
   <div class="auto_load_sentinel auto_load_sentinel_top" id="autoLoadTopSentinel" aria-hidden="true"></div>
   <div id="momentFocusTopSpacer" aria-hidden="true" style="height:0"></div>
   <div id="listContainer"></div>
+  <button type="button" class="btn stream_filter_more" id="streamFilterMore" aria-controls="listContainer" hidden>加载更多</button>
   <div id="momentFocusSpacer" aria-hidden="true" style="height:0"></div>
   <div class="auto_load_sentinel" id="autoLoadSentinel" aria-hidden="true"></div>
 </div></div>
@@ -230,6 +252,13 @@
   if (!container) return;
   var input = document.querySelector('[data-stream-search-input]');
   var count = document.querySelector('[data-stream-search-count]');
+  var filters = document.getElementById('streamFilters');
+  var filterMore = document.getElementById('streamFilterMore');
+  var activeFilter = '';
+  var browseRequest = 0;
+  var filterResults = [];
+  var renderedFilterCount = 0;
+  var filterPageCache = new Map();
   var shareOverlay = document.getElementById('streamShareOverlay');
   var shareCard = document.getElementById('streamShareCard');
   var shareUrlButton = document.getElementById('streamShareUrlButton');
@@ -479,7 +508,7 @@
 
   function updateCountText(value) { if(count) count.textContent = value; }
   function updateTotalCountText() { updateCountText(totalItemCount + ' 条'); }
-  function isSearchActive() { return !!(input && normalize(input.value)); }
+  function isFilteredView() { return !!(activeFilter || normalize(input.value)); }
   function renderList(items) { items = items || []; container.innerHTML = items.length ? items.map(buildItemHtml).join('') : '<div class="empty_state">还没有动态。</div>'; checkExpandButtons(); updateTotalCountText(); }
   function appendItems(items, page, shouldRender) {
     items = items || [];
@@ -494,7 +523,7 @@
     allItems = allItems.concat(fresh).sort(function(a, b) {
       return (a._page || 1) - (b._page || 1) || (a._pageIndex || 0) - (b._pageIndex || 0);
     });
-    if (shouldRender && !isSearchActive()) {
+    if (shouldRender && !isFilteredView()) {
       var before = Array.prototype.slice.call(container.querySelectorAll('.list_item[data-stream-page]')).find(function(el) {
         return Number(el.getAttribute('data-stream-page')) > page;
       });
@@ -508,10 +537,10 @@
   function itemIsMoment(item, id) { return momentId(item) === id; }
   function hasLoadedMoment(id) { return allItems.some(function(item){ return itemIsMoment(item, id); }); }
   function clearSearchForMoment() {
-    if (!input || !input.value) return false;
     input.value = '';
-    syncUrl('');
-    return true;
+    setFilter('');
+    browseRequest += 1;
+    filterMore.hidden = true;
   }
   function goToArchiveMoment(entry) {
     if (!entry || !entry.id) return;
@@ -711,7 +740,7 @@
         updateAutoLoader();
         throw err;
       }).finally(function() {
-        delete loadingPages[page];
+        if (generation === dataGeneration) delete loadingPages[page];
       });
     return loadingPages[page];
   }
@@ -741,13 +770,19 @@
     var id = getMomentIdFromUrl();
     if (!id) return Promise.resolve(false);
     dataGeneration += 1;
+    if (activeDataPageUrlPrefix !== dataPageUrlPrefix || viewMode === 'today' || viewMode === 'random') resetToFirstPage();
+    var generation = dataGeneration;
     viewMode = 'focus';
     activeYear = '';
     activeDataPageUrlPrefix = dataPageUrlPrefix;
+    totalItemCount = archiveTotalItemCount;
+    totalPages = archiveTotalPages;
     loadingPages = {};
     clearSearchForMoment();
+    syncUrl();
     suppressAutoLoad = true;
     return ensureMomentLoaded(id).then(function(page) {
+      if (generation !== dataGeneration) return false;
       if (!page) {
         suppressAutoLoad = false;
         notify('没有找到这条瞬间', 'error');
@@ -757,8 +792,9 @@
       renderList(allItems.filter(function(item) { return (Number(item._page) || 1) === page; }));
       updateAutoLoader();
       updateReturnControls();
-      setTimeout(function(){ scrollToMoment(id); }, 30);
+      setTimeout(function(){ if (generation === dataGeneration) scrollToMoment(id); }, 30);
       setTimeout(function(){
+        if (generation !== dataGeneration) return;
         suppressAutoLoad = false;
         scrollDirection = '';
         lastScrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -805,7 +841,6 @@
     updateAutoLoader();
   }
   function openLatest() {
-    clearSearchForMoment();
     clearMomentFocus();
     viewMode = 'latest';
     activeYear = '';
@@ -814,6 +849,7 @@
     totalPages = archiveTotalPages;
     suppressAutoLoad = false;
     resetToFirstPage();
+    update();
     window.scrollTo({ top: 0, behavior: 'auto' });
     updateReturnControls();
     updateActiveYear();
@@ -842,6 +878,8 @@
     activeMinPage = 1;
     activeMaxPage = 1;
     viewMode = mode;
+    activeYear = '';
+    syncUrl();
     totalItemCount = Number(total) || allItems.length;
     totalPages = 1;
     scrollDirection = '';
@@ -855,7 +893,6 @@
   function openYear(year) {
     var entry = archiveYears.filter(function(item) { return item.year === year; })[0];
     if (!entry) return;
-    clearSearchForMoment();
     clearMomentFocus();
     dataGeneration += 1;
     var generation = dataGeneration;
@@ -870,24 +907,29 @@
     activeMinPage = 1;
     activeMaxPage = 1;
     suppressAutoLoad = true;
-    container.innerHTML = '<div class="empty_state">正在打开 '+escHtml(year)+' 年...</div>';
+    updateActiveYear();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (isFilteredView()) update();
+    else {
+      syncUrl();
+      container.innerHTML = '<div class="empty_state">正在打开 '+escHtml(year)+' 年...</div>';
+    }
     loadDataPage(1, false).then(function(loaded) {
       if (!loaded || generation !== dataGeneration) return;
-      renderList(allItems);
-      window.scrollTo({ top: 0, behavior: 'auto' });
       suppressAutoLoad = false;
+      if (!isFilteredView()) renderList(allItems);
       updateAutoLoader();
       updateReturnControls();
       updateActiveYear();
     }).catch(function() {
       if (generation !== dataGeneration) return;
       suppressAutoLoad = false;
-      container.innerHTML = '<div class="empty_state">这一年的内容暂时无法打开。</div>';
+      if (!isFilteredView()) container.innerHTML = '<div class="empty_state">这一年的内容暂时无法打开。</div>';
     });
   }
   function loadOlder() {
     var page = activeMaxPage + 1;
-    if (suppressAutoLoad || isSearchActive() || page > totalPages || loadingPages[page]) return;
+    if (suppressAutoLoad || isFilteredView() || page > totalPages || loadingPages[page]) return;
     if (momentFocusSpacer) momentFocusSpacer.style.height = '0px';
     loadDataPage(page, true).then(function(loaded) {
       if (!loaded) return;
@@ -898,7 +940,7 @@
   }
   function loadNewer() {
     var page = activeMinPage - 1;
-    if (suppressAutoLoad || isSearchActive() || page < 1 || loadingPages[page]) return;
+    if (suppressAutoLoad || isFilteredView() || page < 1 || loadingPages[page]) return;
     var anchor = container.querySelector('.list_item');
     var before = anchor ? anchor.getBoundingClientRect().top : 0;
     loadDataPage(page, true).then(function(loaded) {
@@ -913,8 +955,8 @@
   function loadMore() { loadOlder(); }
   window.loadMore = loadMore;
 
-  function hasMorePages() { return !suppressAutoLoad && !isSearchActive() && (viewMode === 'latest' || viewMode === 'focus' || viewMode === 'year') && activeMaxPage < totalPages; }
-  function hasNewerPages() { return !suppressAutoLoad && !isSearchActive() && (viewMode === 'latest' || viewMode === 'focus' || viewMode === 'year') && activeMinPage > 1; }
+  function hasMorePages() { return !suppressAutoLoad && !isFilteredView() && (viewMode === 'latest' || viewMode === 'focus' || viewMode === 'year') && activeMaxPage < totalPages; }
+  function hasNewerPages() { return !suppressAutoLoad && !isFilteredView() && (viewMode === 'latest' || viewMode === 'focus' || viewMode === 'year') && activeMinPage > 1; }
   function updateAutoLoader() {
     if (autoLoadSentinel) autoLoadSentinel.style.display = hasMorePages() ? 'block' : 'none';
     if (autoLoadTopSentinel) autoLoadTopSentinel.style.display = hasNewerPages() ? 'block' : 'none';
@@ -990,6 +1032,8 @@
   if (randomButton) {
     randomButton.addEventListener('click', function() {
       if (!totalItemCount) return;
+      var request = browseRequest;
+      var generation = dataGeneration;
       var globalTotal = archiveYears.reduce(function(sum, entry) { return sum + (Number(entry.count) || 0); }, 0) || totalItemCount;
       var ordinal = Math.floor(Math.random() * globalTotal);
       var page = Math.floor(ordinal / pageSize) + 1;
@@ -997,6 +1041,7 @@
       fetch(new URL(dataPageUrlPrefix + page + '.json', location.href).toString(), { credentials: 'same-origin' })
         .then(function(response) { if (!response.ok) throw Error(); return response.json(); })
         .then(function(data) {
+        if (request !== browseRequest || generation !== dataGeneration) return;
         var choices = Array.isArray(data.items) ? data.items : [];
         if (!choices.length) return;
         var selected = choices[Math.min(index, choices.length - 1)];
@@ -1053,19 +1098,170 @@
   });
   window.addEventListener('hashchange', function(){
     if (getMomentIdFromUrl()) focusMomentFromUrl();
-    else {
-      resetToFirstPage();
-      checkHasMore();
-      updateReturnControls();
-    }
+    else openLatest();
   });
 
-  var manifestPromise, shardsPromise, indexItems = [], resultLimit = 80;
-  function syncUrl(q) { try { var u=new URL(location.href); q?u.searchParams.set('q',q):u.searchParams.delete('q'); history.replaceState(null,'',u.toString()) } catch(e){} }
-  function loadManifest() { if(manifestPromise)return manifestPromise; manifestPromise=fetch(new URL(manifestUrl,location.href).toString(),{credentials:'same-origin'}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(m){resultLimit=m.result_limit||resultLimit;return m}); return manifestPromise }
-  function loadIndex() { if(shardsPromise)return shardsPromise; shardsPromise=loadManifest().then(function(m){return Promise.all((m.shards||[]).map(function(s){return fetch(new URL(s.url,location.origin).toString(),{credentials:'same-origin'}).then(function(r){if(!r.ok)throw Error();return r.json()})}))}).then(function(shards){indexItems=[];shards.forEach(function(s){if(Array.isArray(s.items))indexItems=indexItems.concat(s.items)});return indexItems}); return shardsPromise }
-  function update() { var q=normalize(input.value); syncUrl(q); if(!q){if(getMomentIdFromUrl())focusMomentFromUrl();else renderList(allItems);checkHasMore();return} updateAutoLoader(); if(count)count.textContent='搜索中...'; loadIndex().then(function(all){var active=normalize(input.value),terms=active.split(/\s+/).filter(Boolean);if(!terms.length){update();return} var matches=all.filter(function(i){var h=normalize(i.search||i.text||i.title);return terms.every(function(t){return h.indexOf(t)!==-1})}); container.innerHTML=matches.slice(0,resultLimit).map(function(i){return buildItemHtml({id:i.id,type:(i.type||'').trim(),content:(i.text||i.title||''),date:i.date||'',tags:i.tags||[],pinned:i.pinned,repost:i.repost,repost_count:i.repost_count,link_image:i.link_image,link_title:i.link_title,link_description:i.link_description,url:i.external_url||i.url||''})}).join('')||'<div class="empty_state">没有找到匹配的瞬间。</div>'; checkExpandButtons(); if(count)count.textContent=matches.length+' / '+all.length }).catch(function(){if(count)count.textContent='搜索索引加载失败'}) }
-  var iq=''; try{if(!getMomentIdFromUrl())iq=new URLSearchParams(location.search).get('q')||''}catch(e){} if(iq)input.value=iq; input.addEventListener('input',update); if(iq)update(); else loadArchiveIndex().then(focusMomentFromUrl);
+  function syncUrl() {
+    var url = new URL(location.href);
+    var params = { q: input.value.trim(), type: activeFilter, year: activeYear };
+    Object.keys(params).forEach(function(key) {
+      if (params[key]) url.searchParams.set(key, params[key]);
+      else url.searchParams.delete(key);
+    });
+    history.replaceState(history.state, '', url);
+  }
+
+  function setFilter(value) {
+    var buttons = Array.from(filters.querySelectorAll('[data-stream-filter]'));
+    activeFilter = buttons.some(function(button) { return button.dataset.streamFilter === value; }) ? value : '';
+    buttons.forEach(function(button) {
+      button.setAttribute('aria-pressed', String(button.dataset.streamFilter === activeFilter));
+    });
+  }
+
+  function matchesFilter(item, filter) {
+    var hasImage = !!(item.images || []).length;
+    var hasVideo = !!(item.videos || []).length;
+    var hasAudio = !!(item.audios || []).length;
+    var hasMedia = hasImage || hasVideo || hasAudio;
+    if (filter === 'media') return hasMedia;
+    if (filter === 'image') return hasImage;
+    if (filter === 'video') return hasVideo;
+    if (filter === 'audio') return hasAudio;
+    if (filter === 'link') return item.type === 'link' || !!item.link_image || (!!item.url && !hasMedia);
+    return item.type === filter;
+  }
+
+  function fetchJson(url) {
+    return fetch(new URL(url, location.href), { credentials: 'same-origin' }).then(function(response) {
+      if (!response.ok) throw Error();
+      return response.json();
+    });
+  }
+
+  var manifestPromise;
+  var searchShardCache = new Map();
+  function cachedFetch(cache, url) {
+    if (!cache.has(url)) {
+      cache.set(url, fetchJson(url).catch(function(error) {
+        cache.delete(url);
+        throw error;
+      }));
+    }
+    return cache.get(url);
+  }
+
+  function loadIndex(year) {
+    if (!manifestPromise) manifestPromise = fetchJson(manifestUrl).catch(function(error) {
+      manifestPromise = null;
+      throw error;
+    });
+    return manifestPromise.then(function(manifest) {
+      var shards = (manifest.shards || []).filter(function(shard) { return !year || String(shard.year) === year; });
+      return Promise.all(shards.map(function(shard) { return cachedFetch(searchShardCache, shard.url); }));
+    }).then(function(shards) { return shards.flatMap(function(shard) { return shard.items || []; }); });
+  }
+
+  function loadFilterItems(year) {
+    return loadArchiveIndex().then(function(archive) {
+      if (!archive) throw Error();
+      var entry = year && archiveYears.find(function(item) { return item.year === year; });
+      var prefix = entry ? archiveYearUrlPrefix + encodeURIComponent(year) + '/page-' : dataPageUrlPrefix;
+      var pages = entry ? entry.totalPages : archiveTotalPages;
+      return Promise.all(Array.from({ length: pages }, function(_, index) {
+        return cachedFetch(filterPageCache, prefix + (index + 1) + '.json');
+      }));
+    }).then(function(pages) { return pages.flatMap(function(page) { return page.items || []; }); });
+  }
+
+  function searchResult(item) {
+    return Object.assign({}, item, {
+      _searchResult: true,
+      content: item.text || item.title || '',
+      url: item.external_url || ''
+    });
+  }
+
+  function renderMoreResults() {
+    var next = filterResults.slice(renderedFilterCount, renderedFilterCount + pageSize);
+    container.insertAdjacentHTML('beforeend', next.map(buildItemHtml).join(''));
+    renderedFilterCount += next.length;
+    filterMore.hidden = renderedFilterCount >= filterResults.length;
+    checkExpandButtons();
+  }
+
+  function update() {
+    var request = ++browseRequest;
+    var year = activeYear;
+    var filter = activeFilter;
+    var terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    syncUrl();
+    filterMore.hidden = true;
+    updateAutoLoader();
+    if (!isFilteredView()) {
+      if (!suppressAutoLoad || allItems.length) renderList(allItems);
+      return;
+    }
+    updateCountText('正在筛选…');
+    container.innerHTML = '';
+    Promise.all([
+      terms.length ? loadIndex(year) : [],
+      filter ? loadFilterItems(year) : []
+    ]).then(function(results) {
+      if (request !== browseRequest) return;
+      var matches = results[0].filter(function(item) {
+        var text = normalize(item.search || item.text || item.title);
+        return terms.every(function(term) { return text.indexOf(term) !== -1; });
+      });
+      if (filter) {
+        var matchingIds = new Set(matches.map(momentId));
+        filterResults = results[1].filter(function(item) {
+          return matchesFilter(item, filter) && (!terms.length || matchingIds.has(momentId(item)));
+        });
+      } else {
+        filterResults = matches.map(searchResult);
+      }
+      updateCountText(filterResults.length + ' 条结果');
+      renderedFilterCount = 0;
+      if (filterResults.length) renderMoreResults();
+      else container.innerHTML = '<div class="empty_state">没有符合条件的瞬间。</div>';
+    }).catch(function() {
+      if (request !== browseRequest) return;
+      updateCountText('加载失败');
+      container.innerHTML = '<div class="empty_state">暂时无法加载结果，请重试。</div>';
+    });
+  }
+
+  function updateFromControls() {
+    if (viewMode !== 'latest' && viewMode !== 'year') openLatest();
+    else update();
+  }
+
+  filters.addEventListener('click', function(event) {
+    var button = event.target.closest('[data-stream-filter]');
+    if (!button) return;
+    setFilter(button.dataset.streamFilter);
+    updateFromControls();
+  });
+  filterMore.addEventListener('click', renderMoreResults);
+  input.addEventListener('input', updateFromControls);
+
+  var initialParams = new URLSearchParams(location.search);
+  var initialRequest = browseRequest;
+  if (getMomentIdFromUrl()) {
+    loadArchiveIndex().then(function() { if (initialRequest === browseRequest) focusMomentFromUrl(); });
+  } else {
+    input.value = initialParams.get('q') || '';
+    setFilter(initialParams.get('type') || '');
+    var initialYear = initialParams.get('year');
+    if (initialYear) {
+      loadArchiveIndex().then(function() {
+        if (initialRequest !== browseRequest) return;
+        if (archiveYears.some(function(entry) { return entry.year === initialYear; })) openYear(initialYear);
+        else update();
+      });
+    } else if (location.search) update();
+  }
 })();
 </script>
 <div class="moment_photo_status" id="momentPhotoStatus" role="status" hidden>
