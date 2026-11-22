@@ -70,7 +70,7 @@
   .stream_filter_more[hidden] { display: none; }
   @media (max-width: 560px) {
     .stream_filters { gap: 4px; }
-    .stream_filter { min-height: 36px; padding-inline: 5px; }
+    .stream_filter { min-height: 36px; padding-inline: 2px; }
   }
   .stream_time_rail { position: fixed; z-index: 30; top: 92px; left: calc(50% + 356px); width: 108px; max-height: calc(100vh - 118px); overflow: auto; padding: 2px 0 4px 15px; border-left: 1px solid var(--line, rgba(39,48,59,0.18)); color: var(--text, #27303b); scrollbar-width: none; }
   .stream_time_rail::-webkit-scrollbar { display: none; }
@@ -211,6 +211,7 @@
       <button type="button" class="stream_filter" data-stream-filter="video" aria-pressed="false" aria-controls="listContainer">视频</button>
       <button type="button" class="stream_filter" data-stream-filter="audio" aria-pressed="false" aria-controls="listContainer">音频</button>
       <button type="button" class="stream_filter" data-stream-filter="link" aria-pressed="false" aria-controls="listContainer">链接</button>
+      <button type="button" class="stream_filter" data-stream-filter="murmur" aria-pressed="false" aria-controls="listContainer">碎碎念</button>
       <button type="button" class="stream_filter" data-stream-filter="thought" aria-pressed="false" aria-controls="listContainer">思考</button>
       <button type="button" class="stream_filter" data-stream-filter="quote" aria-pressed="false" aria-controls="listContainer">摘录</button>
     </div>
