@@ -70,7 +70,7 @@
   .stream_filter_more[hidden] { display: none; }
   @media (max-width: 560px) {
     .stream_filters { gap: 4px; }
-    .stream_filter { min-height: 36px; padding-inline: 2px; }
+    .stream_filter { min-height: 36px; padding-inline: 5px; }
   }
   .stream_time_rail { position: fixed; z-index: 30; top: 92px; left: calc(50% + 356px); width: 108px; max-height: calc(100vh - 118px); overflow: auto; padding: 2px 0 4px 15px; border-left: 1px solid var(--line, rgba(39,48,59,0.18)); color: var(--text, #27303b); scrollbar-width: none; }
   .stream_time_rail::-webkit-scrollbar { display: none; }
@@ -206,14 +206,11 @@
     </div>
     <div class="stream_filters" id="streamFilters" role="group" aria-label="筛选瞬间类型">
       <button type="button" class="stream_filter" data-stream-filter="" aria-pressed="true" aria-controls="listContainer">全部</button>
-      <button type="button" class="stream_filter" data-stream-filter="media" aria-pressed="false" aria-controls="listContainer">媒体</button>
-      <button type="button" class="stream_filter" data-stream-filter="image" aria-pressed="false" aria-controls="listContainer">图片</button>
-      <button type="button" class="stream_filter" data-stream-filter="video" aria-pressed="false" aria-controls="listContainer">视频</button>
-      <button type="button" class="stream_filter" data-stream-filter="audio" aria-pressed="false" aria-controls="listContainer">音频</button>
       <button type="button" class="stream_filter" data-stream-filter="link" aria-pressed="false" aria-controls="listContainer">链接</button>
       <button type="button" class="stream_filter" data-stream-filter="murmur" aria-pressed="false" aria-controls="listContainer">碎碎念</button>
       <button type="button" class="stream_filter" data-stream-filter="thought" aria-pressed="false" aria-controls="listContainer">思考</button>
       <button type="button" class="stream_filter" data-stream-filter="quote" aria-pressed="false" aria-controls="listContainer">摘录</button>
+      <button type="button" class="stream_filter" data-stream-filter="media" aria-pressed="false" aria-controls="listContainer">媒体</button>
     </div>
   </div>
   <aside class="stream_time_rail" id="streamTimeRail" aria-label="年份导航" hidden>
@@ -1113,6 +1110,7 @@
   }
 
   function setFilter(value) {
+    if (['image', 'video', 'audio'].includes(value)) value = 'media';
     var buttons = Array.from(filters.querySelectorAll('[data-stream-filter]'));
     activeFilter = buttons.some(function(button) { return button.dataset.streamFilter === value; }) ? value : '';
     buttons.forEach(function(button) {
@@ -1121,14 +1119,10 @@
   }
 
   function matchesFilter(item, filter) {
-    var hasImage = !!(item.images || []).length;
-    var hasVideo = !!(item.videos || []).length;
-    var hasAudio = !!(item.audios || []).length;
-    var hasMedia = hasImage || hasVideo || hasAudio;
+    var hasMedia = [item.images, item.videos, item.audios].some(function(attachments) {
+      return attachments && attachments.length;
+    });
     if (filter === 'media') return hasMedia;
-    if (filter === 'image') return hasImage;
-    if (filter === 'video') return hasVideo;
-    if (filter === 'audio') return hasAudio;
     if (filter === 'link') return item.type === 'link' || !!item.link_image || (!!item.url && !hasMedia);
     return item.type === filter;
   }
