@@ -15,7 +15,7 @@
 <link rel="icon" href="data:,">
 <title>Stream · PocketMoment</title>
 <link rel="stylesheet" href="/stream/common.css?v=20260716-logo">
-<link rel="stylesheet" id="streamThemeStylesheet" href="/stream/theme.css?v=1794575526037">
+<link rel="stylesheet" id="streamThemeStylesheet" href="/stream/theme.css?v=1796543521556">
 <style>
   .shell { width: min(1120px, 100%); margin: 0 auto; padding: 28px; display: block !important; }
   .stream_content { max-width: 600px; margin: 0 auto; }
@@ -27,33 +27,6 @@
   .link_card { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin: 10px auto; border: 2px solid rgba(39,48,59,0.18); border-radius: 7px; background: #fffef9; text-decoration: none; max-width: 400px; }
   .link_card img { width: 120px; height: 80px; border-radius: 5px; object-fit: cover; flex-shrink: 0; }
   .link_card_title { font-size: 13px; font-weight: 800; color: #27303b; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
-  .stream_share_overlay { position: fixed; inset: 0; z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; background: rgba(24, 27, 31, 0.44); backdrop-filter: blur(14px); }
-  .stream_share_overlay.show { display: flex; }
-  .stream_share_dialog { width: min(520px, 100%); max-height: calc(100vh - 40px); overflow: auto; padding: 18px; border: 1px solid rgba(39,48,59,0.18); border-radius: 22px; background: #fbfaf7; box-shadow: 0 26px 70px rgba(20,24,30,0.24); }
-  .stream_share_head { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-bottom: 12px; }
-  .stream_share_title { font-size: 13px; font-weight: 900; color: #27303b; letter-spacing: 0.02em; }
-  .stream_share_close { width: 34px; height: 34px; border: 1px solid rgba(39,48,59,0.2); border-radius: 50%; background: #fff; color: #27303b; cursor: pointer; font-size: 18px; line-height: 1; }
-  .stream_share_url { width: 100%; display: flex; align-items: center; gap: 10px; padding: 11px 12px; border: 1px solid rgba(39,48,59,0.18); border-radius: 14px; background: #fff; color: #27303b; cursor: pointer; text-align: left; font-family: inherit; box-shadow: 0 8px 20px rgba(39,48,59,0.06); }
-  .stream_share_url span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 750; color: #59606a; }
-  .stream_share_url strong { flex: 0 0 auto; padding: 5px 9px; border-radius: 999px; background: #27303b; color: #fff; font-size: 11px; }
-  .stream_share_card { position: relative; overflow: hidden; margin-top: 14px; min-height: 520px; padding: 30px; border: 1px solid rgba(39,48,59,0.16); border-radius: 24px; background:
-    linear-gradient(rgba(255,255,255,0.75) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255,255,255,0.75) 1px, transparent 1px),
-    linear-gradient(145deg, #fffaf2 0%, #fff 46%, #eef7f2 100%);
-    background-size: 28px 28px, 28px 28px, auto; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.78), 0 18px 45px rgba(39,48,59,0.12); color: #27303b; }
-  .stream_share_card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 9px; background: linear-gradient(90deg, #df8d84, #8fbbae 44%, #ead782); }
-  .stream_share_card::after { content: ""; position: absolute; right: 26px; bottom: 24px; width: 86px; height: 86px; border: 1px solid rgba(39,48,59,0.12); border-radius: 24px; transform: rotate(7deg); opacity: 0.5; }
-  .stream_share_brand { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 30px; font-weight: 950; }
-  .stream_share_brand small { color: #737b84; font-size: 11px; font-weight: 850; letter-spacing: 0.08em; text-transform: uppercase; }
-  .stream_share_type { display: inline-flex; align-items: center; width: fit-content; margin-bottom: 16px; padding: 5px 10px; border: 1px solid rgba(39,48,59,0.14); border-radius: 999px; background: rgba(255,255,255,0.78); color: #4f7e6c; font-size: 12px; font-weight: 900; }
-  .stream_share_card_title { margin-bottom: 12px; font-size: 22px; line-height: 1.35; font-weight: 950; letter-spacing: 0; }
-  .stream_share_card_text { font-size: 18px; line-height: 1.76; font-weight: 650; white-space: pre-wrap; word-break: break-word; display: -webkit-box; -webkit-line-clamp: 8; -webkit-box-orient: vertical; overflow: hidden; }
-  .stream_share_media { margin: 18px 0 0; width: 100%; max-height: 160px; overflow: hidden; border-radius: 16px; border: 1px solid rgba(39,48,59,0.14); background: rgba(255,255,255,0.62); }
-  .stream_share_media img { display: block; width: 100%; height: 160px; object-fit: cover; }
-  .stream_share_tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 20px; }
-  .stream_share_tags span { padding: 4px 9px; border-radius: 999px; background: rgba(255,255,255,0.76); color: #737b84; font-size: 12px; font-weight: 850; }
-  .stream_share_foot { position: absolute; left: 30px; right: 30px; bottom: 28px; display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; color: #737b84; font-size: 12px; font-weight: 850; }
-  .stream_share_mark { color: #27303b; font-size: 14px; font-weight: 950; }
   html.moment_focus_active { overflow-anchor: none; }
   .auto_load_sentinel { display: none; height: 1px; margin: 22px 0 2px; pointer-events: none; }
   .auto_load_sentinel_top { margin: 0 0 22px; }
@@ -61,6 +34,17 @@
   .stream_search_meta .search_count { margin-top: 0; }
   .stream_discovery_actions { display: flex; align-items: center; gap: 8px; }
   .stream_discovery_action { font-size: 12px; }
+  .stream_filters { display: flex; flex-wrap: wrap; gap: 4px 6px; margin-top: 12px; }
+  .stream_filter { appearance: none; padding: 4px 9px; min-height: 32px; border: 1px solid transparent; border-radius: 6px; background: transparent; color: var(--muted, #59606a); font: inherit; font-size: 12px; cursor: pointer; }
+  .stream_filter:hover { color: var(--text, #27303b); border-color: var(--line, rgba(39,48,59,.18)); }
+  .stream_filter[aria-pressed="true"] { color: var(--text, #27303b); border-color: var(--line, rgba(39,48,59,.18)); background: var(--card, #fffef9); font-weight: 800; }
+  .stream_filter:focus-visible { outline: 2px solid var(--blue, #8298bb); outline-offset: 2px; }
+  .stream_filter_more { display: block; margin: 16px auto 0; }
+  .stream_filter_more[hidden] { display: none; }
+  @media (max-width: 560px) {
+    .stream_filters { gap: 4px; }
+    .stream_filter { min-height: 36px; padding-inline: 5px; }
+  }
   .stream_time_rail { position: fixed; z-index: 30; top: 92px; left: calc(50% + 356px); width: 108px; max-height: calc(100vh - 118px); overflow: auto; padding: 2px 0 4px 15px; border-left: 1px solid var(--line, rgba(39,48,59,0.18)); color: var(--text, #27303b); scrollbar-width: none; }
   .stream_time_rail::-webkit-scrollbar { display: none; }
   .stream_time_title { margin-bottom: 9px; color: var(--muted, #737b84); font-size: 10px; font-weight: 800; letter-spacing: 0.12em; }
@@ -96,16 +80,12 @@
     .stream_year_button::before { display: none; }
     .stream_year_button small { display: none; }
   }
-  @media (max-width: 560px) {
-    .stream_share_dialog { padding: 14px; border-radius: 18px; }
-    .stream_share_card { min-height: 480px; padding: 24px; border-radius: 20px; }
-    .stream_share_card_text { font-size: 16px; -webkit-line-clamp: 9; }
-    .stream_share_foot { left: 24px; right: 24px; bottom: 24px; }
-  }
 </style>
 <link rel="stylesheet" href="/stream/vendor/photoswipe/photoswipe.css?v=5.4.4">
-<link rel="stylesheet" href="/stream/moments.css?v=20261113-repost-history">
+<link rel="stylesheet" href="/stream/moments.css?v=20261113-controls">
 <script src="/stream/reposts.js?v=20261113-history"></script>
+<link rel="stylesheet" href="/stream/share-card.css?v=20261113-share">
+<script src="/stream/share-card.js?v=20261113-share"></script>
 <link rel="stylesheet" href="/stream/profile.css?v=20261018f">
 </head>
 <body data-moment-theme="classic" class="">
@@ -121,7 +101,7 @@
     'light-terminal-graphite': ['theme-light-terminal', 'theme-light-terminal-graphite'],
     'light-terminal-slate': ['theme-light-terminal', 'theme-light-terminal-slate']
   };
-  var currentVersion = "1794575526037";
+  var currentVersion = "1796543521556";
   function applyThemeState(state) {
     if (!state || !state.theme) return;
     document.body.dataset.momentTheme = state.theme;
@@ -187,11 +167,19 @@
     <span class="search_icon">&#128269;</span>
     <input class="search_input" data-stream-search-input type="search" placeholder="搜正文、标题、标签..." autocomplete="off">
     <div class="stream_search_meta">
-      <div class="search_count"><span data-stream-search-count>138 条</span></div>
+      <div class="search_count" role="status"><span data-stream-search-count>142 条</span></div>
       <div class="stream_discovery_actions">
         <button class="btn btn_small stream_discovery_action" type="button" id="streamRandomButton">随机一条</button>
         <button class="btn btn_small stream_discovery_action" type="button" id="streamTodayButton">那年今日 <span class="stream_today_count" id="streamTodayCount"></span></button>
       </div>
+    </div>
+    <div class="stream_filters" id="streamFilters" role="group" aria-label="筛选瞬间类型">
+      <button type="button" class="stream_filter" data-stream-filter="" aria-pressed="true" aria-controls="listContainer">全部</button>
+      <button type="button" class="stream_filter" data-stream-filter="link" aria-pressed="false" aria-controls="listContainer">链接</button>
+      <button type="button" class="stream_filter" data-stream-filter="murmur" aria-pressed="false" aria-controls="listContainer">碎碎念</button>
+      <button type="button" class="stream_filter" data-stream-filter="thought" aria-pressed="false" aria-controls="listContainer">思考</button>
+      <button type="button" class="stream_filter" data-stream-filter="quote" aria-pressed="false" aria-controls="listContainer">摘录</button>
+      <button type="button" class="stream_filter" data-stream-filter="media" aria-pressed="false" aria-controls="listContainer">媒体</button>
     </div>
   </div>
   <aside class="stream_time_rail" id="streamTimeRail" aria-label="年份导航" hidden>
@@ -205,35 +193,40 @@
   <div class="auto_load_sentinel auto_load_sentinel_top" id="autoLoadTopSentinel" aria-hidden="true"></div>
   <div id="momentFocusTopSpacer" aria-hidden="true" style="height:0"></div>
   <div id="listContainer"></div>
+  <button type="button" class="btn stream_filter_more" id="streamFilterMore" aria-controls="listContainer" hidden>加载更多</button>
   <div id="momentFocusSpacer" aria-hidden="true" style="height:0"></div>
   <div class="auto_load_sentinel" id="autoLoadSentinel" aria-hidden="true"></div>
 </div></div>
 <div class="notification" id="streamNotification"></div>
 <div class="stream_share_overlay" id="streamShareOverlay" aria-hidden="true">
-  <div class="stream_share_dialog" role="dialog" aria-modal="true" aria-label="分享瞬间">
+  <div class="stream_share_dialog" role="dialog" aria-modal="true" aria-labelledby="streamShareTitle">
     <div class="stream_share_head">
-      <div class="stream_share_title">分享卡片</div>
-      <button class="stream_share_close" type="button" data-share-close aria-label="关闭">×</button>
+      <h2 class="stream_share_title" id="streamShareTitle">分享瞬间</h2>
+      <button class="stream_share_close" type="button" data-share-close aria-label="关闭分享"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
     </div>
-    <button class="stream_share_url" type="button" id="streamShareUrlButton" title="点击复制链接">
-      <span id="streamShareUrlText"></span>
-      <strong>复制</strong>
-    </button>
-    <div class="stream_share_card" id="streamShareCard"></div>
+    <div class="stream_share_preview" tabindex="0" role="region" aria-label="分享卡片预览"><article class="stream_share_card" id="streamShareCard"></article></div>
+    <div class="stream_share_tools">
+      <button class="stream_share_tool" type="button" id="streamShareUrlButton"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15 8V4H4v11h4"/></svg><span>复制链接</span></button>
+      <button class="stream_share_tool is_primary" type="button" id="streamShareSaveButton"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8" cy="8" r="1.5"/><path d="m3 17 5-5 4 4 4-6 5 7"/></svg><span>保存卡片</span></button>
+    </div>
+    <p class="stream_share_status" id="streamShareStatus" role="status" aria-live="polite"></p>
   </div>
 </div>
 
-<script>var MOMENTS = [{"audios":[],"author":"","content":"你的身上有每个「所遇之人」的灵魂碎片 你便是他们的魂器","date":"2022.08.01 23:09","id":"qxjdqwtb2qd61v9","images":[],"link_description":"","link_image":"","link_title":"","pinned":true,"repost":{},"repost_count":0,"tags":[],"title":"","type":"thought","typeLabel":"思考","url":"","videos":[]},{"audios":[],"author":"","content":"「我才不要统治这片海域  最自由的人便是海贼王」","date":"2022.04.28 23:23","id":"3jh72yaeyrjvkkd","images":[],"link_description":"","link_image":"","link_title":"","pinned":true,"repost":{},"repost_count":0,"tags":["海贼王"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"遇到了一个好真诚的女孩","date":"2026.11.12 22:27","id":"tsk0gbvsxvrvtcu","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"tibo 送不起重置别送了  网页版已经被5.4接管两天了","date":"2026.10.13 19:51","id":"43swef19schwv6a","images":["/moments/20261013-195100-43swef19schwv6a/e1br0uc4il_1g7wt0ud5i.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"Reverse Engineer Anything\n这是什么时代已经看不明白了 加速\n坚持打卡薄肌吧 下岗还能当技师\n不说了 打卡第一天！","date":"2026.10.13 19:01","id":"522fhns7kdi9kux","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["ai"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"面若桃花 哞含春水 气如幽兰  卿坐陌上花 我为裙下臣","date":"2026.09.27 21:00","id":"qi79n5691ce3jpl","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["燕云十六声"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"中秋快乐","date":"2026.09.25 21:21","id":"7hgz60o41fmq5gp","images":["/moments/20260925-212100-7hgz60o41fmq5gp/20260925092733_2145_41_vpe18egqic.jpg"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"当代社会制度中的每个公民的基本权力是建立在劳资关系上的，每个人的议价权来自劳动，ai agent将改变这个范式","date":"2026.09.06 11:40","id":"d6qovz00l362n0n","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["政治","哲学"],"title":"","type":"thought","typeLabel":"思考","url":"","videos":[]},{"audios":[],"author":"","content":"这张图感觉可以上时代周刊","date":"2026.09.04 22:20","id":"yadf55b9xt9x8ps","images":["/moments/20260904-222000-yadf55b9xt9x8ps/f7f80327920a81c27aa69bf620a0a5a0_nao5ix2vok.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","ai"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"当不了一点资本家 在有小想法的时候  第一时间竟然是 这个东西能不能创造就业？","date":"2026.08.03 22:50","id":"tjctpczciaxarwp","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"每天一万个小想法 但只能自娱自乐","date":"2026.08.02 22:22","id":"g9qsp80gpk0fr1y","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["vibe"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"我去 刚知道 赵大哥是赵匡胤  晋中原是赵光义","date":"2026.07.18 17:13","id":"av9cldxcv8cf4fn","images":["/moments/20260718-171300-av9cldxcv8cf4fn/df4ce507718d780d6f6674444fc9ed17_fz3xprian2.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","游戏","燕云十六声"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"冷暴力这件事  可能是从小每次在生气之后   沉默的生气 都会获得别人的服软 形成了正反馈 所以习惯性遇到生气的事情选择沉默","date":"2026.07.12 13:48","id":"vyz2j8djq4yph9z","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"thought","typeLabel":"思考","url":"","videos":[]},{"audios":[],"author":"","content":"#608.3Blue1Brown创始人：AI攻克数学前沿，人类创造力与科学发现将何去何从","date":"2026.07.05 15:20","id":"4oile4pvtqazcxn","images":[],"link_description":"听《跨国串门儿计划》上小宇宙。 这是一档使用 AI 技术来将英文播客翻译为中文播客的节目～ 在翻译的同时，也能保留原有声线，用中文听懂外语播客！","link_image":"https://image.xyzcdn.net/FgPi3C76e0yvQlUYo8TDbk1GTgp8.png","link_title":"#608.3Blue1Brown创始人：AI攻克数学前沿，人类创造力与科学发现将何去何从","pinned":false,"repost":{},"repost_count":0,"tags":["小宇宙"],"title":"","type":"link","typeLabel":"链接","url":"https://www.xiaoyuzhoufm.com/episode/6a44b3d22e335a35a80c491b","videos":[]},{"audios":[],"author":"","content":"请使用本机 Codex 凭证查一下 rate-limit reset credits：\r\n\r\n读取 ~/.codex/auth.json 里的 tokens.access_token，请求接口：\r\nhttps://chatgpt.com/backend-api/wham/rate-limit-reset-credits\r\n\r\n要求：\r\n\r\n1. 不要打印 access_token、refresh_token、cookie 或完整唯一 ID\r\n2. 只汇总 available_count、每个 credit 的 status/title/granted_at/expires_at\r\n3. 把 granted_at/expires_at 从 UTC 转成本地时间\r\n4. 如果状态码返回 401，说明是凭证失效或没带对 Authorization header","date":"2026.07.02 19:21","id":"p6ygc0qaxnvb3mx","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["ai"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"当爱的力量战胜对权力的热爱时，世界将迎来和平","date":"2026.07.01 19:17","id":"2a0stj5iorh3t4c","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"quote","typeLabel":"摘录","url":"","videos":[]},{"audios":[],"author":"","content":"燕云换了个人妻脸","date":"2026.06.29 09:16","id":"qjcjdxpb5pr3mr0","images":["https://img.joyseen.us/photos/2026/07/02-74360da1cdfe.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","燕云十六声","游戏"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"\"轻微欠曝通常比严重过曝更好救。\n因为白炸的地方本质上已经没有信息了\"","date":"2026.06.07 21:33","id":"ssv2vuklcpgpt7o","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["摄影"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"\"DNA就像撒旦，用一些稍纵即逝的快乐作为引诱，令人为之臣服。\"","date":"2026.04.15 22:27","id":"iski0xmt1t9njsr","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"quote","typeLabel":"摘录","url":"","videos":[]},{"audios":[],"author":"","content":"早安马喽、尤物、妈妈、多情者、僧人、草者、孤儿、自我攻击者、狗屎人、装死者、拿捏者、伪人、无所谓人傻乐者、哦不人、贫穷者、感恩者、废物、酒鬼、领导者、行者、握草人、思考者、送钱者、死者、小丑、屌丝们","date":"2026.04.10 09:29","id":"hrc9r6o9qw0bbtu","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"你是今晚朋友圈唯一一个没发sbti人格截图的人 你好特别 可以聊聊吗","date":"2026.04.10 00:12","id":"yk50cvqz7fmi951","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"罗马人和波斯人打的火热 阻碍了南边阿拉伯人的商道  于是在麦加有个古来氏部落里叫穆罕默德的阿拉伯商人 开始利用两大国纷争导致的经济水平大倒退提供的肥沃土壤  宣传自己是真主的使者 伊斯兰崛起 ​​​","date":"2025.06.27 22:25","id":"6yhszm121bs6e11","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"jack's father: It's not just about living forever, Jackie.\r\n\"目的不在于永远活着 杰克\"\r\njack's father:The trick is living with yourself forever.\r\n\"要诀是永远活出自己\"","date":"2025.05.11 23:08","id":"pdgi3lg8mldkhoc","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"\"保持专注一样东西 它是会臣服你的  ,/ 如果你专注于宇宙  宇宙自然也会臣服于你的\" ​​​","date":"2025.05.06 22:31","id":"qkhp5uzm661m7jr","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"科比从十几年前的爱哭鬼现在独当一面\r\n\r\n卡普与徒弟们的如父如子的师生情\r\n\r\n青雉冻住了眼泪  \r\n\r\n\r\n泪点太多","date":"2025.05.03 22:32","id":"v96z28u7aa01f07","images":["/moments/20250503-223200-v96z28u7aa01f07/mmexport1746248675892_cncs4wkadj.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","海贼王"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"分院帽大概会给我分在拉文克劳吧  什么都学点 什么又都菜  又菜又爱学","date":"2025.04.28 22:35","id":"c1lnjgv481un1e1","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"世界就是不断的在左与右之间摇摆  风水轮流转 罗诉韦德案时隔50多年又被推翻   贫富差距取代进步主义上升为世界的主要矛盾  \r\n\r\n我觉得叫四十年未有之大变局更贴切 上一轮结束的标志是苏联解体 柏林墙倒塌 这一轮又要献祭谁呢？","date":"2024.12.04 21:48","id":"h5ew3ypdfqikx1t","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"thought","typeLabel":"思考","url":"","videos":[]},{"audios":[],"author":"","content":"进步主义  lgbtq🏳️‍🌈  女权 多元化  该歇歇了\r\n\r\n新的政治周期 这边考公也要到顶了吧","date":"2024.11.23 21:47","id":"2bx18kq35hq7ked","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"调休多放两天算什么  打工人们  期待一下未来15年  一个调休一个调休的取消    还有每周四个工作日","date":"2024.11.13 21:47","id":"axxo8rzupglv3mh","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"在这个G点越来越浅  金融饭圈化 的时代  过去二十年建立的许多帝国大厦会被民粹主义挤兑而崩塌","date":"2024.05.05 23:42","id":"7vx90v6ch5d8vrf","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["政治"],"title":"","type":"thought","typeLabel":"思考","url":"","videos":[]}];</script>
+<script>var MOMENTS = [{"audios":[],"author":"","content":"你的身上有每个「所遇之人」的灵魂碎片 你便是他们的魂器","date":"2022.08.01 23:09","id":"qxjdqwtb2qd61v9","images":[],"link_description":"","link_image":"","link_title":"","pinned":true,"repost":{},"repost_count":0,"tags":[],"title":"","type":"thought","typeLabel":"思考","url":"","videos":[]},{"audios":[],"author":"","content":"「我才不要统治这片海域  最自由的人便是海贼王」","date":"2022.04.28 23:23","id":"3jh72yaeyrjvkkd","images":[],"link_description":"","link_image":"","link_title":"","pinned":true,"repost":{},"repost_count":0,"tags":["海贼王"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"结合tk老师微博说的  中本聪必须在窗口期内被炸出来 并且转移btc   \r\n\r\n如果在转移之日 打一个铭文 昭告世界 ：我永远不会动用这笔BTC  \r\n比特币应该会单日跳涨50%吧","date":"2026.12.06 15:47","id":"k7oevszmdqtxv3n","images":["/moments/20261206-154700-k7oevszmdqtxv3n/7e7c38408035c8cda651545dd7610ef3_vi91dwblvt.jpg","/moments/20261206-154700-k7oevszmdqtxv3n/screenshot_2026_12_06_15_05_41_14_495f17c58cbe167637e70d8012a8aa6f_kwmpoi0ycs.jpg"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","crypto"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"GPT四周年了已经\n\n第一个号开启了记忆的 写的很好\n第二个号没开启记忆","date":"2026.12.03 15:40","id":"sumzn26eb3aqdpa","images":["/moments/20261203-154000-sumzn26eb3aqdpa/merged_vertical_0lvkjyvsys.png","/moments/20261203-154000-sumzn26eb3aqdpa/image_s2pl9x5huw.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"收拾房间的时候发现 老一辈带给我的收集东西的习惯一直都在 所以房间里总是越来越满\n\n断舍离 是人生课题","date":"2026.11.30 00:13","id":"3dazodcn1pr98z5","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"听播客分析海贼的大结局  路飞的梦想可能是所有种族的好朋友一起大宴会   如果是这样 那么太快乐了  以及 One Piece可能是八百年前乔伊波伊留下的音贝里的大笑声   哈哈哈\r\n\r\n海贼王走到这里 大结局是什么已经不重要了  这是史上最伟大的作品没有之一","date":"2026.11.22 22:24","id":"iy18m102yhhwgo9","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["海贼王"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"遇到了一个好真诚的女孩","date":"2026.11.12 22:27","id":"tsk0gbvsxvrvtcu","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"tibo 送不起重置别送了  网页版已经被5.4接管两天了","date":"2026.10.13 19:51","id":"43swef19schwv6a","images":["/moments/20261013-195100-43swef19schwv6a/e1br0uc4il_1g7wt0ud5i.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"Reverse Engineer Anything\n这是什么时代已经看不明白了 加速\n坚持打卡薄肌吧 下岗还能当技师\n不说了 打卡第一天！","date":"2026.10.13 19:01","id":"522fhns7kdi9kux","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["ai"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"面若桃花 哞含春水 气如幽兰  卿坐陌上花 我为裙下臣","date":"2026.09.27 21:00","id":"qi79n5691ce3jpl","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["燕云十六声"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"中秋快乐","date":"2026.09.25 21:21","id":"7hgz60o41fmq5gp","images":["/moments/20260925-212100-7hgz60o41fmq5gp/20260925092733_2145_41_vpe18egqic.jpg"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"当代社会制度中的每个公民的基本权力是建立在劳资关系上的，每个人的议价权来自劳动，ai agent将改变这个范式","date":"2026.09.06 11:40","id":"d6qovz00l362n0n","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["政治","哲学"],"title":"","type":"thought","typeLabel":"思考","url":"","videos":[]},{"audios":[],"author":"","content":"这张图感觉可以上时代周刊","date":"2026.09.04 22:20","id":"yadf55b9xt9x8ps","images":["/moments/20260904-222000-yadf55b9xt9x8ps/f7f80327920a81c27aa69bf620a0a5a0_nao5ix2vok.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","ai"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"当不了一点资本家 在有小想法的时候  第一时间竟然是 这个东西能不能创造就业？","date":"2026.08.03 22:50","id":"tjctpczciaxarwp","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"每天一万个小想法 但只能自娱自乐","date":"2026.08.02 22:22","id":"g9qsp80gpk0fr1y","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["vibe"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"我去 刚知道 赵大哥是赵匡胤  晋中原是赵光义","date":"2026.07.18 17:13","id":"av9cldxcv8cf4fn","images":["/moments/20260718-171300-av9cldxcv8cf4fn/df4ce507718d780d6f6674444fc9ed17_fz3xprian2.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","游戏","燕云十六声"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"冷暴力这件事  可能是从小每次在生气之后   沉默的生气 都会获得别人的服软 形成了正反馈 所以习惯性遇到生气的事情选择沉默","date":"2026.07.12 13:48","id":"vyz2j8djq4yph9z","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"thought","typeLabel":"思考","url":"","videos":[]},{"audios":[],"author":"","content":"#608.3Blue1Brown创始人：AI攻克数学前沿，人类创造力与科学发现将何去何从","date":"2026.07.05 15:20","id":"4oile4pvtqazcxn","images":[],"link_description":"听《跨国串门儿计划》上小宇宙。 这是一档使用 AI 技术来将英文播客翻译为中文播客的节目～ 在翻译的同时，也能保留原有声线，用中文听懂外语播客！","link_image":"https://image.xyzcdn.net/FgPi3C76e0yvQlUYo8TDbk1GTgp8.png","link_title":"#608.3Blue1Brown创始人：AI攻克数学前沿，人类创造力与科学发现将何去何从","pinned":false,"repost":{},"repost_count":0,"tags":["小宇宙"],"title":"","type":"link","typeLabel":"链接","url":"https://www.xiaoyuzhoufm.com/episode/6a44b3d22e335a35a80c491b","videos":[]},{"audios":[],"author":"","content":"请使用本机 Codex 凭证查一下 rate-limit reset credits：\r\n\r\n读取 ~/.codex/auth.json 里的 tokens.access_token，请求接口：\r\nhttps://chatgpt.com/backend-api/wham/rate-limit-reset-credits\r\n\r\n要求：\r\n\r\n1. 不要打印 access_token、refresh_token、cookie 或完整唯一 ID\r\n2. 只汇总 available_count、每个 credit 的 status/title/granted_at/expires_at\r\n3. 把 granted_at/expires_at 从 UTC 转成本地时间\r\n4. 如果状态码返回 401，说明是凭证失效或没带对 Authorization header","date":"2026.07.02 19:21","id":"p6ygc0qaxnvb3mx","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["ai"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"当爱的力量战胜对权力的热爱时，世界将迎来和平","date":"2026.07.01 19:17","id":"2a0stj5iorh3t4c","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"quote","typeLabel":"摘录","url":"","videos":[]},{"audios":[],"author":"","content":"燕云换了个人妻脸","date":"2026.06.29 09:16","id":"qjcjdxpb5pr3mr0","images":["https://img.joyseen.us/photos/2026/07/02-74360da1cdfe.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","燕云十六声","游戏"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"\"轻微欠曝通常比严重过曝更好救。\n因为白炸的地方本质上已经没有信息了\"","date":"2026.06.07 21:33","id":"ssv2vuklcpgpt7o","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["摄影"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"\"DNA就像撒旦，用一些稍纵即逝的快乐作为引诱，令人为之臣服。\"","date":"2026.04.15 22:27","id":"iski0xmt1t9njsr","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"quote","typeLabel":"摘录","url":"","videos":[]},{"audios":[],"author":"","content":"早安马喽、尤物、妈妈、多情者、僧人、草者、孤儿、自我攻击者、狗屎人、装死者、拿捏者、伪人、无所谓人傻乐者、哦不人、贫穷者、感恩者、废物、酒鬼、领导者、行者、握草人、思考者、送钱者、死者、小丑、屌丝们","date":"2026.04.10 09:29","id":"hrc9r6o9qw0bbtu","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"你是今晚朋友圈唯一一个没发sbti人格截图的人 你好特别 可以聊聊吗","date":"2026.04.10 00:12","id":"yk50cvqz7fmi951","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"罗马人和波斯人打的火热 阻碍了南边阿拉伯人的商道  于是在麦加有个古来氏部落里叫穆罕默德的阿拉伯商人 开始利用两大国纷争导致的经济水平大倒退提供的肥沃土壤  宣传自己是真主的使者 伊斯兰崛起 ​​​","date":"2025.06.27 22:25","id":"6yhszm121bs6e11","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"jack's father: It's not just about living forever, Jackie.\r\n\"目的不在于永远活着 杰克\"\r\njack's father:The trick is living with yourself forever.\r\n\"要诀是永远活出自己\"","date":"2025.05.11 23:08","id":"pdgi3lg8mldkhoc","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"\"保持专注一样东西 它是会臣服你的  ,/ 如果你专注于宇宙  宇宙自然也会臣服于你的\" ​​​","date":"2025.05.06 22:31","id":"qkhp5uzm661m7jr","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"科比从十几年前的爱哭鬼现在独当一面\r\n\r\n卡普与徒弟们的如父如子的师生情\r\n\r\n青雉冻住了眼泪  \r\n\r\n\r\n泪点太多","date":"2025.05.03 22:32","id":"v96z28u7aa01f07","images":["/moments/20250503-223200-v96z28u7aa01f07/mmexport1746248675892_cncs4wkadj.png"],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":["图片","海贼王"],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]},{"audios":[],"author":"","content":"分院帽大概会给我分在拉文克劳吧  什么都学点 什么又都菜  又菜又爱学","date":"2025.04.28 22:35","id":"c1lnjgv481un1e1","images":[],"link_description":"","link_image":"","link_title":"","pinned":false,"repost":{},"repost_count":0,"tags":[],"title":"","type":"murmur","typeLabel":"碎碎念","url":"","videos":[]}];</script>
 <script>
 (function () {
   var container = document.getElementById('listContainer');
   if (!container) return;
   var input = document.querySelector('[data-stream-search-input]');
   var count = document.querySelector('[data-stream-search-count]');
-  var shareOverlay = document.getElementById('streamShareOverlay');
-  var shareCard = document.getElementById('streamShareCard');
-  var shareUrlButton = document.getElementById('streamShareUrlButton');
-  var shareUrlText = document.getElementById('streamShareUrlText');
+  var filters = document.getElementById('streamFilters');
+  var filterMore = document.getElementById('streamFilterMore');
+  var activeFilter = '';
+  var browseRequest = 0;
+  var filterResults = [];
+  var renderedFilterCount = 0;
+  var filterPageCache = new Map();
   var autoLoadSentinel = document.getElementById('autoLoadSentinel');
   var autoLoadTopSentinel = document.getElementById('autoLoadTopSentinel');
   var momentFocusTopSpacer = document.getElementById('momentFocusTopSpacer');
@@ -245,7 +238,6 @@
   var yearList = document.getElementById('streamYearList');
   var topButton = document.getElementById('streamTopButton');
   var topRule = document.getElementById('streamTopRule');
-  var activeShareUrl = '';
   var shareItems = {};
   var archiveYears = [];
   var archiveTodayDays = [];
@@ -265,7 +257,7 @@
   var archiveTodayUrlPrefix = "\/stream\/data\/today\/";
   var archiveLookupPrefixLength = 1;
   var pageSize = 30;
-  var totalItemCount =  138 ;
+  var totalItemCount =  142 ;
   var archiveTotalItemCount = totalItemCount;
   var archiveTotalPages = Math.max(1, Math.ceil(totalItemCount / pageSize));
   var typeLabels = { thought: '思考', murmur: '碎碎念', photo: '照片', quote: '摘录', link: '链接', status: '状态', video: '视频' };
@@ -300,85 +292,32 @@
     box.className = 'notification ' + (type || 'success') + ' show';
     notifTimer = setTimeout(function(){ box.className = 'notification'; }, 1400);
   }
-  function copyText(text) {
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      return navigator.clipboard.writeText(text).then(function(){ return true; }).catch(function(){ return false; });
+  var shareSheet = MomentShare.create({
+    labels:typeLabels,
+    profile:function(){
+      var name=document.getElementById('stream-profile-name'),avatar=document.querySelector('[data-profile-avatar]');
+      return {name:name?name.textContent:'',avatar:avatar&&!avatar.hidden?avatar.src:''};
+    },
+    body:function(item){
+      var text=shouldShowItemContent(item)?(item.content||item.text||''):'';
+      return text||(!item.title?item.link_title:'')||'';
     }
-    var textarea = document.createElement('textarea');
-    textarea.value = text;
-    textarea.setAttribute('readonly', '');
-    textarea.style.cssText = 'position:fixed;top:-999px;left:-999px;opacity:0;';
-    document.body.appendChild(textarea);
-    textarea.focus();
-    textarea.select();
-    textarea.setSelectionRange(0, textarea.value.length);
-    var ok = false;
-    try { ok = document.execCommand('copy'); } catch(e) {}
-    textarea.remove();
-    return Promise.resolve(ok);
-  }
-  function clipText(text, max) {
-    text = (text || '').toString().trim();
-    if (text.length <= max) return text;
-    return text.slice(0, max).trim() + '...';
-  }
-  function shareCardBody(item) {
-    var t = (item.type || '').trim();
-    var body = shouldShowItemContent(item) ? (item.content || item.text || '') : '';
-    if (t === 'quote' && body) body = '「' + body + '」';
-    if (!body && item.link_title) body = item.link_title;
-    if (!body && item.title) body = item.title;
-    return clipText(body, 240);
-  }
-  function buildShareCardHtml(item, id) {
-    var t = (item.type || '').trim();
-    var label = typeLabels[t] || item.typeLabel || t || '动态';
-    var title = item.title || '';
-    var body = shareCardBody(item);
-    var tags = Array.isArray(item.tags) ? item.tags.slice(0, 4) : [];
-    var media = '';
-    var images = item.images || [];
-    var preview = images.length ? images[0] : (item.link_image || '');
-    if (preview) media = '<div class="stream_share_media"><img src="' + escAttr(preview) + '" alt="" referrerpolicy="no-referrer"></div>';
-    return '' +
-      '<div class="stream_share_brand"><span>PocketMoment</span><small>Moment Card</small></div>' +
-      '<div class="stream_share_type">' + escHtml(label) + '</div>' +
-      (title ? '<div class="stream_share_card_title">' + escHtml(clipText(title, 42)) + '</div>' : '') +
-      (body ? '<div class="stream_share_card_text">' + escHtml(body) + '</div>' : '') +
-      MomentReposts.card(item.repost, {interactive:false}) + media +
-      (tags.length ? '<div class="stream_share_tags">' + tags.map(function(tag){ return '<span>#' + escHtml(tag) + '</span>'; }).join('') + '</div>' : '') +
-      '<div class="stream_share_foot"><span>' + escHtml(item.date || '') + '</span><span class="stream_share_mark">' + escHtml(document.getElementById('stream-profile-name').textContent || 'PocketMoment') + '</span></div>';
-  }
+  });
+  var shareRequest=0;
   function shareMoment(id) {
-    var item = shareItems[id] || allItems.filter(function(it){ return momentId(it) === id; })[0];
-    if (!item || !shareOverlay || !shareCard || !shareUrlText) {
-      notify('没有找到这条瞬间', 'error');
-      return Promise.resolve(false);
-    }
-    var url = momentUrl(id);
-    activeShareUrl = url;
-    shareUrlText.textContent = url;
-    shareCard.innerHTML = buildShareCardHtml(item, id);
-    shareOverlay._opener = document.activeElement;
-    shareOverlay.classList.add('show');
-    shareOverlay.setAttribute('aria-hidden', 'false');
-    if (shareUrlButton) shareUrlButton.focus();
-    return Promise.resolve(true);
-  }
-  function closeShareCard() {
-    if (!shareOverlay) return;
-    if (shareOverlay.contains(document.activeElement) && shareOverlay._opener && shareOverlay._opener.isConnected) shareOverlay._opener.focus({preventScroll:true});
-    shareOverlay.classList.remove('show');
-    shareOverlay.setAttribute('aria-hidden', 'true');
-  }
-  function copyActiveShareUrl() {
-    if (!activeShareUrl) return;
-    copyText(activeShareUrl).then(function(ok) {
-      if (!ok) {
-        history.replaceState(null, '', new URL(activeShareUrl).hash);
-      }
-      notify(ok ? '已复制分享链接' : '已把分享链接放到地址栏', ok ? 'success' : 'error');
-    });
+    var item=shareItems[id]||allItems.filter(function(it){return momentId(it)===id;})[0];
+    if(!item){notify('没有找到这条瞬间','error');return;}
+    var request=++shareRequest;
+    var url=new URL(streamBaseUrl, "https://joyseen.us/");
+    url.hash=momentHash(id);
+    if(!item._searchResult){shareSheet.open(item,url.toString());return;}
+    
+    return findArchiveEntry(id).then(function(entry){
+      if(!entry)throw Error();
+      return fetch(new URL(dataPageUrlPrefix+entry.page+'.json',location.href),{credentials:'same-origin'});
+    }).then(function(response){if(!response.ok)throw Error();return response.json();})
+      .then(function(data){var full=(data.items||[]).find(function(record){return momentId(record)===id;});if(!full)throw Error();if(request===shareRequest)shareSheet.open(full,url.toString());})
+      .catch(function(){if(request===shareRequest)notify('分享内容暂时无法加载，请重试','error');});
   }
   function normalizeUrlText(value) {
     var text = String(value || '').trim();
@@ -479,7 +418,7 @@
 
   function updateCountText(value) { if(count) count.textContent = value; }
   function updateTotalCountText() { updateCountText(totalItemCount + ' 条'); }
-  function isSearchActive() { return !!(input && normalize(input.value)); }
+  function isFilteredView() { return !!(activeFilter || normalize(input.value)); }
   function renderList(items) { items = items || []; container.innerHTML = items.length ? items.map(buildItemHtml).join('') : '<div class="empty_state">还没有动态。</div>'; checkExpandButtons(); updateTotalCountText(); }
   function appendItems(items, page, shouldRender) {
     items = items || [];
@@ -494,7 +433,7 @@
     allItems = allItems.concat(fresh).sort(function(a, b) {
       return (a._page || 1) - (b._page || 1) || (a._pageIndex || 0) - (b._pageIndex || 0);
     });
-    if (shouldRender && !isSearchActive()) {
+    if (shouldRender && !isFilteredView()) {
       var before = Array.prototype.slice.call(container.querySelectorAll('.list_item[data-stream-page]')).find(function(el) {
         return Number(el.getAttribute('data-stream-page')) > page;
       });
@@ -508,10 +447,10 @@
   function itemIsMoment(item, id) { return momentId(item) === id; }
   function hasLoadedMoment(id) { return allItems.some(function(item){ return itemIsMoment(item, id); }); }
   function clearSearchForMoment() {
-    if (!input || !input.value) return false;
     input.value = '';
-    syncUrl('');
-    return true;
+    setFilter('');
+    browseRequest += 1;
+    filterMore.hidden = true;
   }
   function goToArchiveMoment(entry) {
     if (!entry || !entry.id) return;
@@ -711,7 +650,7 @@
         updateAutoLoader();
         throw err;
       }).finally(function() {
-        delete loadingPages[page];
+        if (generation === dataGeneration) delete loadingPages[page];
       });
     return loadingPages[page];
   }
@@ -741,13 +680,19 @@
     var id = getMomentIdFromUrl();
     if (!id) return Promise.resolve(false);
     dataGeneration += 1;
+    if (activeDataPageUrlPrefix !== dataPageUrlPrefix || viewMode === 'today' || viewMode === 'random') resetToFirstPage();
+    var generation = dataGeneration;
     viewMode = 'focus';
     activeYear = '';
     activeDataPageUrlPrefix = dataPageUrlPrefix;
+    totalItemCount = archiveTotalItemCount;
+    totalPages = archiveTotalPages;
     loadingPages = {};
     clearSearchForMoment();
+    syncUrl();
     suppressAutoLoad = true;
     return ensureMomentLoaded(id).then(function(page) {
+      if (generation !== dataGeneration) return false;
       if (!page) {
         suppressAutoLoad = false;
         notify('没有找到这条瞬间', 'error');
@@ -757,8 +702,9 @@
       renderList(allItems.filter(function(item) { return (Number(item._page) || 1) === page; }));
       updateAutoLoader();
       updateReturnControls();
-      setTimeout(function(){ scrollToMoment(id); }, 30);
+      setTimeout(function(){ if (generation === dataGeneration) scrollToMoment(id); }, 30);
       setTimeout(function(){
+        if (generation !== dataGeneration) return;
         suppressAutoLoad = false;
         scrollDirection = '';
         lastScrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -805,7 +751,6 @@
     updateAutoLoader();
   }
   function openLatest() {
-    clearSearchForMoment();
     clearMomentFocus();
     viewMode = 'latest';
     activeYear = '';
@@ -814,6 +759,7 @@
     totalPages = archiveTotalPages;
     suppressAutoLoad = false;
     resetToFirstPage();
+    update();
     window.scrollTo({ top: 0, behavior: 'auto' });
     updateReturnControls();
     updateActiveYear();
@@ -842,6 +788,8 @@
     activeMinPage = 1;
     activeMaxPage = 1;
     viewMode = mode;
+    activeYear = '';
+    syncUrl();
     totalItemCount = Number(total) || allItems.length;
     totalPages = 1;
     scrollDirection = '';
@@ -855,7 +803,6 @@
   function openYear(year) {
     var entry = archiveYears.filter(function(item) { return item.year === year; })[0];
     if (!entry) return;
-    clearSearchForMoment();
     clearMomentFocus();
     dataGeneration += 1;
     var generation = dataGeneration;
@@ -870,24 +817,29 @@
     activeMinPage = 1;
     activeMaxPage = 1;
     suppressAutoLoad = true;
-    container.innerHTML = '<div class="empty_state">正在打开 '+escHtml(year)+' 年...</div>';
+    updateActiveYear();
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    if (isFilteredView()) update();
+    else {
+      syncUrl();
+      container.innerHTML = '<div class="empty_state">正在打开 '+escHtml(year)+' 年...</div>';
+    }
     loadDataPage(1, false).then(function(loaded) {
       if (!loaded || generation !== dataGeneration) return;
-      renderList(allItems);
-      window.scrollTo({ top: 0, behavior: 'auto' });
       suppressAutoLoad = false;
+      if (!isFilteredView()) renderList(allItems);
       updateAutoLoader();
       updateReturnControls();
       updateActiveYear();
     }).catch(function() {
       if (generation !== dataGeneration) return;
       suppressAutoLoad = false;
-      container.innerHTML = '<div class="empty_state">这一年的内容暂时无法打开。</div>';
+      if (!isFilteredView()) container.innerHTML = '<div class="empty_state">这一年的内容暂时无法打开。</div>';
     });
   }
   function loadOlder() {
     var page = activeMaxPage + 1;
-    if (suppressAutoLoad || isSearchActive() || page > totalPages || loadingPages[page]) return;
+    if (suppressAutoLoad || isFilteredView() || page > totalPages || loadingPages[page]) return;
     if (momentFocusSpacer) momentFocusSpacer.style.height = '0px';
     loadDataPage(page, true).then(function(loaded) {
       if (!loaded) return;
@@ -898,7 +850,7 @@
   }
   function loadNewer() {
     var page = activeMinPage - 1;
-    if (suppressAutoLoad || isSearchActive() || page < 1 || loadingPages[page]) return;
+    if (suppressAutoLoad || isFilteredView() || page < 1 || loadingPages[page]) return;
     var anchor = container.querySelector('.list_item');
     var before = anchor ? anchor.getBoundingClientRect().top : 0;
     loadDataPage(page, true).then(function(loaded) {
@@ -913,8 +865,8 @@
   function loadMore() { loadOlder(); }
   window.loadMore = loadMore;
 
-  function hasMorePages() { return !suppressAutoLoad && !isSearchActive() && (viewMode === 'latest' || viewMode === 'focus' || viewMode === 'year') && activeMaxPage < totalPages; }
-  function hasNewerPages() { return !suppressAutoLoad && !isSearchActive() && (viewMode === 'latest' || viewMode === 'focus' || viewMode === 'year') && activeMinPage > 1; }
+  function hasMorePages() { return !suppressAutoLoad && !isFilteredView() && (viewMode === 'latest' || viewMode === 'focus' || viewMode === 'year') && activeMaxPage < totalPages; }
+  function hasNewerPages() { return !suppressAutoLoad && !isFilteredView() && (viewMode === 'latest' || viewMode === 'focus' || viewMode === 'year') && activeMinPage > 1; }
   function updateAutoLoader() {
     if (autoLoadSentinel) autoLoadSentinel.style.display = hasMorePages() ? 'block' : 'none';
     if (autoLoadTopSentinel) autoLoadTopSentinel.style.display = hasNewerPages() ? 'block' : 'none';
@@ -990,6 +942,8 @@
   if (randomButton) {
     randomButton.addEventListener('click', function() {
       if (!totalItemCount) return;
+      var request = browseRequest;
+      var generation = dataGeneration;
       var globalTotal = archiveYears.reduce(function(sum, entry) { return sum + (Number(entry.count) || 0); }, 0) || totalItemCount;
       var ordinal = Math.floor(Math.random() * globalTotal);
       var page = Math.floor(ordinal / pageSize) + 1;
@@ -997,6 +951,7 @@
       fetch(new URL(dataPageUrlPrefix + page + '.json', location.href).toString(), { credentials: 'same-origin' })
         .then(function(response) { if (!response.ok) throw Error(); return response.json(); })
         .then(function(data) {
+        if (request !== browseRequest || generation !== dataGeneration) return;
         var choices = Array.isArray(data.items) ? data.items : [];
         if (!choices.length) return;
         var selected = choices[Math.min(index, choices.length - 1)];
@@ -1035,37 +990,169 @@
     shareMoment(btn.getAttribute('data-share-moment-id'));
   });
   MomentReposts.attachHistory(container, {href:function(id){return '#moment-'+encodeURIComponent(id);},loadPage:MomentReposts.staticHistoryLoader("/stream/reposts/")});
-  if (shareUrlButton) {
-    shareUrlButton.addEventListener('click', function(e) {
-      e.preventDefault();
-      copyActiveShareUrl();
-    });
-  }
-  if (shareOverlay) {
-    shareOverlay.addEventListener('click', function(e) {
-      if (e.target === shareOverlay || (e.target.closest && e.target.closest('[data-share-close]'))) {
-        closeShareCard();
-      }
-    });
-  }
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape') closeShareCard();
-  });
   window.addEventListener('hashchange', function(){
     if (getMomentIdFromUrl()) focusMomentFromUrl();
-    else {
-      resetToFirstPage();
-      checkHasMore();
-      updateReturnControls();
-    }
+    else openLatest();
   });
 
-  var manifestPromise, shardsPromise, indexItems = [], resultLimit = 80;
-  function syncUrl(q) { try { var u=new URL(location.href); q?u.searchParams.set('q',q):u.searchParams.delete('q'); history.replaceState(null,'',u.toString()) } catch(e){} }
-  function loadManifest() { if(manifestPromise)return manifestPromise; manifestPromise=fetch(new URL(manifestUrl,location.href).toString(),{credentials:'same-origin'}).then(function(r){if(!r.ok)throw Error();return r.json()}).then(function(m){resultLimit=m.result_limit||resultLimit;return m}); return manifestPromise }
-  function loadIndex() { if(shardsPromise)return shardsPromise; shardsPromise=loadManifest().then(function(m){return Promise.all((m.shards||[]).map(function(s){return fetch(new URL(s.url,location.origin).toString(),{credentials:'same-origin'}).then(function(r){if(!r.ok)throw Error();return r.json()})}))}).then(function(shards){indexItems=[];shards.forEach(function(s){if(Array.isArray(s.items))indexItems=indexItems.concat(s.items)});return indexItems}); return shardsPromise }
-  function update() { var q=normalize(input.value); syncUrl(q); if(!q){if(getMomentIdFromUrl())focusMomentFromUrl();else renderList(allItems);checkHasMore();return} updateAutoLoader(); if(count)count.textContent='搜索中...'; loadIndex().then(function(all){var active=normalize(input.value),terms=active.split(/\s+/).filter(Boolean);if(!terms.length){update();return} var matches=all.filter(function(i){var h=normalize(i.search||i.text||i.title);return terms.every(function(t){return h.indexOf(t)!==-1})}); container.innerHTML=matches.slice(0,resultLimit).map(function(i){return buildItemHtml({id:i.id,type:(i.type||'').trim(),content:(i.text||i.title||''),date:i.date||'',tags:i.tags||[],pinned:i.pinned,repost:i.repost,repost_count:i.repost_count,link_image:i.link_image,link_title:i.link_title,link_description:i.link_description,url:i.external_url||i.url||''})}).join('')||'<div class="empty_state">没有找到匹配的瞬间。</div>'; checkExpandButtons(); if(count)count.textContent=matches.length+' / '+all.length }).catch(function(){if(count)count.textContent='搜索索引加载失败'}) }
-  var iq=''; try{if(!getMomentIdFromUrl())iq=new URLSearchParams(location.search).get('q')||''}catch(e){} if(iq)input.value=iq; input.addEventListener('input',update); if(iq)update(); else loadArchiveIndex().then(focusMomentFromUrl);
+  function syncUrl() {
+    var url = new URL(location.href);
+    var params = { q: input.value.trim(), type: activeFilter, year: activeYear };
+    Object.keys(params).forEach(function(key) {
+      if (params[key]) url.searchParams.set(key, params[key]);
+      else url.searchParams.delete(key);
+    });
+    history.replaceState(history.state, '', url);
+  }
+
+  function setFilter(value) {
+    if (['image', 'video', 'audio'].includes(value)) value = 'media';
+    var buttons = Array.from(filters.querySelectorAll('[data-stream-filter]'));
+    activeFilter = buttons.some(function(button) { return button.dataset.streamFilter === value; }) ? value : '';
+    buttons.forEach(function(button) {
+      button.setAttribute('aria-pressed', String(button.dataset.streamFilter === activeFilter));
+    });
+  }
+
+  function matchesFilter(item, filter) {
+    var hasMedia = [item.images, item.videos, item.audios].some(function(attachments) {
+      return attachments && attachments.length;
+    });
+    if (filter === 'media') return hasMedia;
+    if (filter === 'link') return item.type === 'link' || !!item.link_image || (!!item.url && !hasMedia);
+    return item.type === filter;
+  }
+
+  function fetchJson(url) {
+    return fetch(new URL(url, location.href), { credentials: 'same-origin' }).then(function(response) {
+      if (!response.ok) throw Error();
+      return response.json();
+    });
+  }
+
+  var manifestPromise;
+  var searchShardCache = new Map();
+  function cachedFetch(cache, url) {
+    if (!cache.has(url)) {
+      cache.set(url, fetchJson(url).catch(function(error) {
+        cache.delete(url);
+        throw error;
+      }));
+    }
+    return cache.get(url);
+  }
+
+  function loadIndex(year) {
+    if (!manifestPromise) manifestPromise = fetchJson(manifestUrl).catch(function(error) {
+      manifestPromise = null;
+      throw error;
+    });
+    return manifestPromise.then(function(manifest) {
+      var shards = (manifest.shards || []).filter(function(shard) { return !year || String(shard.year) === year; });
+      return Promise.all(shards.map(function(shard) { return cachedFetch(searchShardCache, shard.url); }));
+    }).then(function(shards) { return shards.flatMap(function(shard) { return shard.items || []; }); });
+  }
+
+  function loadFilterItems(year) {
+    return loadArchiveIndex().then(function(archive) {
+      if (!archive) throw Error();
+      var entry = year && archiveYears.find(function(item) { return item.year === year; });
+      var prefix = entry ? archiveYearUrlPrefix + encodeURIComponent(year) + '/page-' : dataPageUrlPrefix;
+      var pages = entry ? entry.totalPages : archiveTotalPages;
+      return Promise.all(Array.from({ length: pages }, function(_, index) {
+        return cachedFetch(filterPageCache, prefix + (index + 1) + '.json');
+      }));
+    }).then(function(pages) { return pages.flatMap(function(page) { return page.items || []; }); });
+  }
+
+  function searchResult(item) {
+    return Object.assign({}, item, {
+      _searchResult: true,
+      content: item.text || item.title || '',
+      url: item.external_url || ''
+    });
+  }
+
+  function renderMoreResults() {
+    var next = filterResults.slice(renderedFilterCount, renderedFilterCount + pageSize);
+    container.insertAdjacentHTML('beforeend', next.map(buildItemHtml).join(''));
+    renderedFilterCount += next.length;
+    filterMore.hidden = renderedFilterCount >= filterResults.length;
+    checkExpandButtons();
+  }
+
+  function update() {
+    var request = ++browseRequest;
+    var year = activeYear;
+    var filter = activeFilter;
+    var terms = normalize(input.value).split(/\s+/).filter(Boolean);
+    syncUrl();
+    filterMore.hidden = true;
+    updateAutoLoader();
+    if (!isFilteredView()) {
+      if (!suppressAutoLoad || allItems.length) renderList(allItems);
+      return;
+    }
+    updateCountText('正在筛选…');
+    container.innerHTML = '';
+    Promise.all([
+      terms.length ? loadIndex(year) : [],
+      filter ? loadFilterItems(year) : []
+    ]).then(function(results) {
+      if (request !== browseRequest) return;
+      var matches = results[0].filter(function(item) {
+        var text = normalize(item.search || item.text || item.title);
+        return terms.every(function(term) { return text.indexOf(term) !== -1; });
+      });
+      if (filter) {
+        var matchingIds = new Set(matches.map(momentId));
+        filterResults = results[1].filter(function(item) {
+          return matchesFilter(item, filter) && (!terms.length || matchingIds.has(momentId(item)));
+        });
+      } else {
+        filterResults = matches.map(searchResult);
+      }
+      updateCountText(filterResults.length + ' 条结果');
+      renderedFilterCount = 0;
+      if (filterResults.length) renderMoreResults();
+      else container.innerHTML = '<div class="empty_state">没有符合条件的瞬间。</div>';
+    }).catch(function() {
+      if (request !== browseRequest) return;
+      updateCountText('加载失败');
+      container.innerHTML = '<div class="empty_state">暂时无法加载结果，请重试。</div>';
+    });
+  }
+
+  function updateFromControls() {
+    if (viewMode !== 'latest' && viewMode !== 'year') openLatest();
+    else update();
+  }
+
+  filters.addEventListener('click', function(event) {
+    var button = event.target.closest('[data-stream-filter]');
+    if (!button) return;
+    setFilter(button.dataset.streamFilter);
+    updateFromControls();
+  });
+  filterMore.addEventListener('click', renderMoreResults);
+  input.addEventListener('input', updateFromControls);
+
+  var initialParams = new URLSearchParams(location.search);
+  var initialRequest = browseRequest;
+  if (getMomentIdFromUrl()) {
+    loadArchiveIndex().then(function() { if (initialRequest === browseRequest) focusMomentFromUrl(); });
+  } else {
+    input.value = initialParams.get('q') || '';
+    setFilter(initialParams.get('type') || '');
+    var initialYear = initialParams.get('year');
+    if (initialYear) {
+      loadArchiveIndex().then(function() {
+        if (initialRequest !== browseRequest) return;
+        if (archiveYears.some(function(entry) { return entry.year === initialYear; })) openYear(initialYear);
+        else update();
+      });
+    } else if (location.search) update();
+  }
 })();
 </script>
 <div class="moment_photo_status" id="momentPhotoStatus" role="status" hidden>
